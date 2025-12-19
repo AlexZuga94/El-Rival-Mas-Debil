@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jugador – El Rival Más Débil</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body>
+
+<div id="winnerScreen">
+    <h1 class="winner-title">¡FELICIDADES!</h1>
+    
+    <div id="winnerNameDisplay" class="winner-name">NOMBRE</div>
+    
+    <div class="winner-msg">TÚ FUISTE EL RIVAL MÁS FUERTE<br>Y TE LLEVAS A CASA:</div>
+    
+    <div id="winnerAmountDisplay" class="winner-amount">$0</div>
+</div>
+
+<div id="suddenDeathScreen">
+    <h1 class="glow-title" style="font-size: 60px; text-align: center;">¡MUERTE SÚBITA!</h1>
+    <h3 style="color:white; margin-top:20px;">El siguiente error te costará el juego...</h3>
+</div>
+
+<div id="finalIntroScreen">
+    <h1 class="glow-title" style="font-size: 50px;">GRAN FINAL</h1>
+    <div class="vs-container">
+        <div id="introP1" class="vs-player">JUGADOR 1</div>
+        <div class="vs-text">VS</div>
+        <div id="introP2" class="vs-player">JUGADOR 2</div>
+    </div>
+    <h3 style="color:#bdc3c7; margin-top: 40px;">Prepárense...</h3>
+</div>
+
+<div id="joinScreen" class="center-screen">
+  <div class="join-card">
+    <h1 class="game-title glow-title">EL RIVAL MÁS DÉBIL</h1>
+    <input id="nameInput" type="text" placeholder="Escribe tu nombre" autocomplete="off" />
+    <button id="joinBtn" onclick="joinGame()">Entrar</button>
+  </div>
+</div>
+
+<div id="welcomeScreen" class="center-screen" style="display:none;">
+  <div class="join-card">
+    <h1 id="welcomeMessage"></h1>
+  </div>
+</div>
+
+<div id="intermissionScreen" class="center-screen" style="display:none; flex-direction:column;">
+    <h1 class="glow-title" style="font-size: 50px;">EL RIVAL MÁS DÉBIL</h1>
+    <h3 style="color: #bdc3c7; margin-top: 20px; font-weight: normal;">En breve comenzará la fase de Votación...</h3>
+</div>
+
+<div id="timesUpScreen" class="center-screen" style="display:none;">
+    <h1>¡TIEMPO!</h1>
+    <h3 id="timesUpSub">Es hora de votar...</h3>
+</div>
+
+<div id="eliminatedDashboard" style="display:none; flex-direction:column; align-items:center; margin-top: 20px; margin-bottom: 20px;">
+    <h1 class="glow-title" style="font-size: 30px; margin-bottom: 20px;">EL RIVAL MÁS DÉBIL</h1>
+    <div style="background: #c0392b; color: white; padding: 15px; border: 3px solid #e74c3c; border-radius: 10px; max-width: 90%; box-shadow: 0 0 20px rgba(192, 57, 43, 0.5);">
+        <h2 id="eliminatedFinalMsg" style="margin: 0; font-size: 20px; line-height: 1.4;"></h2>
+    </div>
+</div>
+
+<div id="finalVisualBoard">
+    <div class="final-game-title">Estás viendo</div>
+    <div class="glow-title final-phase-title">EL RIVAL MÁS DÉBIL</div>
+    <h3 style="color:#00d2ff; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">★ Gran Final ★</h3>
+    
+    <div class="final-row">
+        <div id="fBoardP1Name" class="final-p-name">P1</div>
+        <div id="fBoardP1Ovals" class="ovals-container"></div>
+    </div>
+    <div class="final-row">
+        <div id="fBoardP2Name" class="final-p-name">P2</div>
+        <div id="fBoardP2Ovals" class="ovals-container"></div>
+    </div>
+</div>
+
+<div id="gameScreen" style="display:none;">
+  <div id="playerHeader" style="margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;"></div>
+  <div id="round">Ronda 1</div>
+  <div id="timer" style="font-size:24px;">Esperando...</div>
+  <div id="statusMessage" style="font-size: 22px; color: #f1c40f; margin: 20px 0; display: none; font-weight: bold;">
+      En breve comenzaremos...
+  </div>
+  <div id="turnMessage"></div>
+  <div id="players" style="display:none;"></div>
+  <h2 id="playerMessage"></h2>
+</div>
+
+<div id="bankInfo" class="bank-dashboard" style="display:none;">
+  <div class="bank-item">
+      <span class="bank-label">Total Bancado</span>
+      <div class="bank-value-container">
+          <span class="bank-icon">💰</span>
+          <span id="bankedTotal" class="bank-amount">$0</span>
+      </div>
+  </div>
+  <div class="bank-item">
+      <span class="bank-label">En Juego</span>
+      <div class="bank-value-container">
+          <span id="currentChain" class="chain-amount">$0</span>
+      </div>
+  </div>
+</div>
+
+<div id="ladder" style="display:none;"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
